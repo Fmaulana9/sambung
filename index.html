@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sambung — the shift ends, the memory doesn't</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f1420;color:#e8ecf4}
+  main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:2.2rem;margin:.2em 0} .tag{color:#9fb3d9;font-size:1.1rem}
+  .metrics{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+  .card{background:#1a2236;border:1px solid #2c3a5c;border-radius:12px;padding:14px 18px}
+  .card b{font-size:1.6rem;display:block} .card span{color:#9fb3d9;font-size:.85rem}
+  h2{margin-top:36px;color:#cfe0ff}
+  .ev{background:#161e30;border-left:4px solid #3b82f6;border-radius:8px;
+      padding:10px 14px;margin:8px 0}
+  .ev.learn{border-color:#22c55e}.ev.promote{border-color:#eab308}
+  .ev.ask{border-color:#f97316}.ev.reply{border-color:#a855f7}
+  .kind{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#9fb3d9}
+  .detail{color:#b9c6de;font-size:.92rem;margin-top:4px;white-space:pre-wrap}
+  button{background:#2563eb;color:#fff;border:0;border-radius:8px;
+         padding:10px 18px;font-size:1rem;cursor:pointer}
+  footer{color:#7d8fb3;font-size:.85rem;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sambung</h1>
+  <p class="tag">The shift ends. The memory doesn't. Multi-agent support
+  handover on one shared <b>Meko</b> datapack — chat, email and night-shift
+  voice agents that search before solving, never re-ask, and promote every
+  verified fix for the next agent.</p>
+  <div class="metrics" id="metrics"></div>
+  <button id="play">▶ Replay the recorded run</button>
+  <div id="acts"></div>
+  <footer>Recorded against a real local Meko server (open source,
+  yugabyte/meko) via its MCP endpoint. Scenario data is fictional.
+  Code: <a href="https://github.com/Fmaulana9/sambung" style="color:#93c5fd">
+  github.com/Fmaulana9/sambung</a></footer>
+</main>
+<script>
+let data=null, timer=null;
+fetch('web/run.json').then(r=>r.json()).then(d=>{data=d;renderMetrics(d.metrics);});
+function renderMetrics(m){
+  const cards=[[m.reasks_sambung+' / '+m.reasks_baseline,'re-asks (Sambung / no memory)'],
+    [m.recall_hits,'memory hits recalled'],[m.memories_written,'memories written'],
+    [m.token_reduction_pct+'%','fewer tokens vs full history (est.)']];
+  document.getElementById('metrics').innerHTML =
+    cards.map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+}
+document.getElementById('play').onclick=()=>{
+  if(!data) return;
+  const acts=document.getElementById('acts'); acts.innerHTML='';
+  let i=0, act=null;
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    if(i>=data.events.length){clearInterval(timer);return;}
+    const ev=data.events[i++];
+    if(ev.act!==act){act=ev.act;acts.insertAdjacentHTML('beforeend',`<h2>${act}</h2>`);}
+    acts.insertAdjacentHTML('beforeend',
+      `<div class="ev ${ev.kind}"><div class="kind">${ev.kind} · ${ev.agent}</div>
+       <div>${ev.text}</div>${ev.detail?`<div class="detail">${ev.detail}</div>`:''}</div>`);
+    window.scrollTo(0,document.body.scrollHeight);
+  },650);
+};
+</script>
+</body>
+</html>

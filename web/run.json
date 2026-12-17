@@ -1,0 +1,128 @@
+{
+  "backend": "real Meko at http://127.0.0.1:7777/mcp",
+  "events": [
+    {
+      "act": "Day 1 \u00b7 chat",
+      "agent": "Rani",
+      "kind": "trace",
+      "text": "Rani (chat) opens session 'ArusLogistik invoice sync'",
+      "detail": ""
+    },
+    {
+      "act": "Day 1 \u00b7 chat",
+      "agent": "Rani",
+      "kind": "search",
+      "text": "context_search: 'ArusLogistik invoice sync webhook failing' -> 1 hit(s)",
+      "detail": "Document: runbook\nSection: Runbook RB-114: invoice-sync webhooks fail after token rotation\n\nAfter an API token rotation, invoice-sync webhooks keep signing with the\nold secret and fail with 401. Fix: re-register the webhook endpoint so\nit picks up the new secret, then replay the failed invoice events from\nthe dead-letter queue. Verified on ArusLogistik, Dec 2026."
+    },
+    {
+      "act": "Day 1 \u00b7 chat",
+      "agent": "Rani",
+      "kind": "ask",
+      "text": "Rani asks: Which integration is failing, and since when?",
+      "detail": "new fact"
+    },
+    {
+      "act": "Day 1 \u00b7 chat",
+      "agent": "Rani",
+      "kind": "reply",
+      "text": "Customer: Invoice sync to our accounting system stopped Tuesday, right after we rotated the API token. Payroll closes Friday.",
+      "detail": "Rani: Understood, Sari. I have logged the token-rotation timing and the Friday payroll deadline. A specialist will follow up; you will not need to repeat any of this."
+    },
+    {
+      "act": "Day 1 \u00b7 chat",
+      "agent": "Rani",
+      "kind": "learn",
+      "text": "memory_add: Customer Sari at ArusLogistik (logistics SME, Jakarta) prefers WhatsApp updates in Bahasa Indonesia.",
+      "detail": ""
+    },
+    {
+      "act": "Day 1 \u00b7 chat",
+      "agent": "Rani",
+      "kind": "learn",
+      "text": "memory_add: ArusLogistik invoice-sync webhooks fail since the API token rotation on Tuesday; payroll deadline Friday; manual CSV export is the current workaround.",
+      "detail": ""
+    },
+    {
+      "act": "Day 2 \u00b7 email",
+      "agent": "Bimo",
+      "kind": "trace",
+      "text": "Bimo (email) opens session 'ArusLogistik follow-up'",
+      "detail": ""
+    },
+    {
+      "act": "Day 2 \u00b7 email",
+      "agent": "Bimo",
+      "kind": "search",
+      "text": "context_search: 'ArusLogistik invoice sync token rotation Sari' -> 4 hit(s)",
+      "detail": "ArusLogistik invoice-sync webhooks fail since the API token rotation on Tuesday; payroll deadline Friday; manual CSV export is the current workaround. | Customer Sari at ArusLogistik (logistics SME, Jakarta) prefers WhatsApp updates in Bahasa Indonesia. | Document: runbook\nSection: Runbook RB-114: invoice-sync webhooks fail after token rotation\n\nAfter an API token rotation, invoice-sync webhooks keep signing with the\nold secret and fail with 401. Fix: re-register the webhook endpoint so\nit picks up the new secret, then replay the failed invoice events from\nthe dead-letter queue. Verified on ArusLogistik, Dec 2026."
+    },
+    {
+      "act": "Day 2 \u00b7 email",
+      "agent": "Bimo",
+      "kind": "search",
+      "text": "knowledgebase_search -> 1 hit(s)",
+      "detail": "Document: runbook\nSection: Runbook RB-114: invoice-sync webhooks fail after token rotation\n\nAfter an API token rotation, invoice-sync webhooks keep signing with the\nold secret and fail with 401. Fix: re-register the webhook endpoint so\nit picks up the new secret, then replay the failed invoice events from\nthe dead-letter queue. Verified on ArusLogistik, Dec 2026."
+    },
+    {
+      "act": "Day 2 \u00b7 email",
+      "agent": "Bimo",
+      "kind": "reply",
+      "text": "Customer: Any update? Still exporting CSVs by hand here.",
+      "detail": "Bimo: Sari, picking up from Rani's chat yesterday: invoice sync broke after Tuesday's token rotation and payroll closes Friday, so no need to re-explain. Runbook RB-114 matches exactly: re-registering the webhook endpoint now so it signs with the new secret, then replaying the failed invoice events. I will confirm on WhatsApp in Bahasa Indonesia, as you prefer."
+    },
+    {
+      "act": "Day 2 \u00b7 email",
+      "agent": "Bimo",
+      "kind": "learn",
+      "text": "memory_add: FIXED ArusLogistik invoice sync: re-registered the webhook endpoint after token rotation (RB-114) and replayed dead-letter invoice events; sync confirmed healthy before Friday payroll.",
+      "detail": ""
+    },
+    {
+      "act": "Day 2 \u00b7 email",
+      "agent": "Bimo",
+      "kind": "promote",
+      "text": "memory_promote: verified fix moved to shared knowledge layer for every future agent",
+      "detail": ""
+    },
+    {
+      "act": "Day 3 \u00b7 night voice",
+      "agent": "Tara",
+      "kind": "trace",
+      "text": "Tara (voice) opens session 'Night shift call'",
+      "detail": ""
+    },
+    {
+      "act": "Day 3 \u00b7 night voice",
+      "agent": "Tara",
+      "kind": "search",
+      "text": "context_search: 'invoice sync webhook fails after API token rotation fix' -> 6 hit(s)",
+      "detail": "ArusLogistik invoice-sync webhooks fail since the API token rotation on Tuesday; payroll deadline Friday; manual CSV export is the current workaround. | Customer Sari at ArusLogistik (logistics SME, Jakarta) prefers WhatsApp updates in Bahasa Indonesia. | Document: runbook\nSection: Runbook RB-114: invoice-sync webhooks fail after token rotation\n\nAfter an API token rotation, invoice-sync webhooks keep signing with the\nold secret and fail with 401. Fix: re-register the webhook endpoint so\nit picks up the new secret, then replay the failed invoice events from\nthe dead-letter queue. Verified on ArusLogistik, Dec 2026."
+    },
+    {
+      "act": "Day 3 \u00b7 night voice",
+      "agent": "Tara",
+      "kind": "reply",
+      "text": "Customer: Our invoice webhooks broke after we rotated our token. Is this a known issue?",
+      "detail": "Tara: Yes - we solved this exact failure this week. After a token rotation the webhook keeps signing with the old secret. I am re-registering your endpoint and replaying the failed events now; no diagnostics needed from you."
+    },
+    {
+      "act": "Day 3 \u00b7 night voice",
+      "agent": "Tara",
+      "kind": "learn",
+      "text": "memory_add: RB-114 fix reused on night shift for a second customer; resolved in one call with no re-diagnosis.",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "searches": 3,
+    "recall_hits": 11,
+    "memories_written": 4,
+    "reasks_sambung": 0,
+    "reasks_baseline": 6,
+    "tokens_retrieved_slice_est": 684,
+    "tokens_full_history_est": 1033,
+    "token_reduction_pct": 33.7,
+    "seconds": 3.49
+  }
+}
